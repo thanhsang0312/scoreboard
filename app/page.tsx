@@ -109,26 +109,26 @@ export default function Home() {
         </div>
       ))}
 
-      {/* Innings Indicator */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
+      {/* Innings Indicator - Compact Pill at Top Center */}
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
         <motion.div 
             key={inn}
             initial={{ y: -20, opacity: 0, scale: 0.9 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            className="bg-black/80 backdrop-blur-md border border-white/10 shadow-2xl rounded-3xl px-8 py-4 flex flex-col items-center justify-center min-w-[160px]"
+            className="bg-black/90 backdrop-blur-md border border-white/10 shadow-2xl rounded-full px-4 py-1.5 flex items-center justify-center gap-2 min-w-[100px]"
         >
-            <span className="text-white/60 text-sm font-semibold uppercase tracking-widest mb-1">Innings</span>
-            <span className="text-white text-5xl font-black tabular-nums">{inn}</span>
+            <span className="text-white/60 text-[10px] md:text-xs font-semibold uppercase tracking-widest">Innings</span>
+            <span className="text-white text-base md:text-lg font-black tabular-nums">{inn}</span>
         </motion.div>
       </div>
 
       {/* Hamburger Menu Button */}
-      <div className="absolute top-6 left-6 z-50">
+      <div className="absolute top-4 left-4 z-50">
         <button 
             onClick={() => setIsMenuOpen(true)}
-            className="p-3 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-full text-white transition-colors shadow-lg"
+            className="p-2 md:p-3 bg-black/60 hover:bg-black/80 backdrop-blur-md rounded-full text-white transition-colors shadow-lg"
         >
-            <Menu className="w-6 h-6" />
+            <Menu className="w-5 h-5 md:w-6 md:h-6" />
         </button>
       </div>
 

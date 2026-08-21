@@ -91,8 +91,10 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
                 )}
             </AnimatePresence>
 
-            {/* Editable Player Name */}
-            <div className="absolute top-6 md:top-8 w-full px-4 flex justify-center items-center z-30">
+            {/* Container for all content with safe padding */}
+            <div className="relative z-20 w-full h-full flex flex-col items-center justify-between pt-12 md:pt-16 pb-6 md:pb-8 min-h-0">
+                {/* Editable Player Name */}
+                <div className="w-full px-4 flex justify-center items-center shrink-0 min-h-[48px]">
                 {isEditingName ? (
                     <div className="flex items-center gap-2 bg-black/10 backdrop-blur-md rounded-full px-4 py-1.5 shadow-inner">
                         <input
@@ -114,11 +116,12 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
                         <Pencil className="w-3.5 h-3.5 md:w-4 md:h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
                     </div>
                 )}
-            </div>
+                </div>
 
-            <div className="z-20 flex flex-col items-center w-full max-w-xs md:max-w-sm px-2 md:px-8 mt-10 md:mt-12 mb-16 md:mb-20">
-                {/* Top buttons */}
-                <div className="flex gap-2 md:gap-4 mb-3 md:mb-6 w-full justify-center">
+                {/* Main Content Area (Buttons, Score, Average) */}
+                <div className="flex flex-col items-center justify-center w-full max-w-xs md:max-w-sm px-2 md:px-8 flex-1 min-h-0">
+                    {/* Top buttons */}
+                    <div className="flex gap-2 md:gap-4 mb-3 md:mb-6 w-full justify-center">
                     {[2, 3, 5].map((num) => (
                         <motion.button
                             key={`plus-${num}`}
@@ -181,32 +184,34 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
                             {num}
                         </motion.button>
                     ))}
+                    </div>
+                </div>
+
+                {/* Next Turn Button Area - Fixed height to avoid layout shift */}
+                <div className="w-full flex justify-center items-center shrink-0 h-[60px] md:h-[72px]">
+                    <AnimatePresence>
+                        {isTurn && (
+                            <motion.div
+                                initial={{ y: 50, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                exit={{ y: 50, opacity: 0 }}
+                                transition={{ type: "spring", stiffness: 200, damping: 25 }}
+                            >
+                                <button
+                                    onClick={onNextTurn}
+                                    className={cn(
+                                        "group flex items-center gap-1 md:gap-2 px-5 py-3 md:px-8 md:py-4 rounded-full font-bold text-base md:text-2xl shadow-xl transition-all hover:scale-105 active:scale-95",
+                                        currentTheme.btnTurn
+                                    )}
+                                >
+                                    Qua lượt
+                                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:translate-x-1" strokeWidth={3} />
+                                </button>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
             </div>
-
-            {/* Next Turn Button */}
-            <AnimatePresence>
-                {isTurn && (
-                    <motion.div
-                        initial={{ y: 100, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: 100, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 25 }}
-                        className="absolute bottom-3 md:bottom-8 z-30"
-                    >
-                        <button
-                            onClick={onNextTurn}
-                            className={cn(
-                                "group flex items-center gap-1 md:gap-2 px-5 py-2 md:px-8 md:py-4 rounded-full font-bold text-base md:text-2xl shadow-xl transition-all hover:scale-105 active:scale-95",
-                                currentTheme.btnTurn
-                            )}
-                        >
-                            Qua lượt
-                            <ChevronRight className="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:translate-x-1" strokeWidth={3} />
-                        </button>
-                    </motion.div>
-                )}
-            </AnimatePresence>
         </div>
     );
 }
