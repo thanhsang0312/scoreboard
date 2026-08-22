@@ -12,11 +12,10 @@ interface ScoreProps {
     isTurn: boolean;
     theme: PlayerTheme;
     onScoreChange: (amount: number) => void;
-    onNextTurn: () => void;
     onNameChange: (newName: string) => void;
 }
 
-const themeStyles = {
+export const themeStyles = {
     white: {
         bg: "bg-slate-50",
         text: "text-slate-900",
@@ -55,7 +54,7 @@ const themeStyles = {
     }
 };
 
-export default function ScoreComponent({ name, value, avg, isTurn, theme, onScoreChange, onNextTurn, onNameChange }: ScoreProps) {
+export default function ScoreComponent({ name, value, avg, isTurn, theme, onScoreChange, onNameChange }: ScoreProps) {
     const currentTheme = themeStyles[theme];
     const [isEditingName, setIsEditingName] = useState(false);
     const [editName, setEditName] = useState(name);
@@ -185,31 +184,6 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
                         </motion.button>
                     ))}
                     </div>
-                </div>
-
-                {/* Next Turn Button Area - Fixed height to avoid layout shift */}
-                <div className="w-full flex justify-center items-center shrink-0 h-[60px] md:h-[72px]">
-                    <AnimatePresence>
-                        {isTurn && (
-                            <motion.div
-                                initial={{ y: 50, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                exit={{ y: 50, opacity: 0 }}
-                                transition={{ type: "spring", stiffness: 200, damping: 25 }}
-                            >
-                                <button
-                                    onClick={onNextTurn}
-                                    className={cn(
-                                        "group flex items-center gap-1 md:gap-2 px-5 py-3 md:px-8 md:py-4 rounded-full font-bold text-base md:text-2xl shadow-xl transition-all hover:scale-105 active:scale-95",
-                                        currentTheme.btnTurn
-                                    )}
-                                >
-                                    Qua lượt
-                                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:translate-x-1" strokeWidth={3} />
-                                </button>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
                 </div>
             </div>
         </div>

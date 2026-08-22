@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from 'react';
-import ScoreComponent, { PlayerTheme } from '@/components/Score';
+import ScoreComponent, { PlayerTheme, themeStyles } from '@/components/Score';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, RotateCcw, UserPlus, UserMinus, X } from 'lucide-react';
+import { Menu, RotateCcw, UserPlus, UserMinus, X, ChevronRight } from 'lucide-react';
 
 const THEMES: PlayerTheme[] = ['white', 'yellow', 'blue', 'red'];
 
@@ -103,7 +103,6 @@ export default function Home() {
                 isTurn={currentTurnIndex === index}
                 theme={player.theme}
                 onScoreChange={(amount) => handleScoreChange(index, amount)}
-                onNextTurn={() => handleNextTurn(index)}
                 onNameChange={(newName) => handleNameChange(index, newName)}
             />
         </div>
@@ -120,6 +119,19 @@ export default function Home() {
             <span className="text-white/60 text-[10px] md:text-xs font-semibold uppercase tracking-widest">Innings</span>
             <span className="text-white text-base md:text-lg font-black tabular-nums">{inn}</span>
         </motion.div>
+      </div>
+
+      {/* Global Next Turn Button - Dead Center */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
+        <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => handleNextTurn(currentTurnIndex)}
+            className={`group flex items-center gap-1 md:gap-2 px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-lg md:text-2xl shadow-2xl border-4 border-black/10 backdrop-blur-md transition-colors ${themeStyles[players[currentTurnIndex].theme].btnTurn}`}
+        >
+            Qua lượt
+            <ChevronRight className="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:translate-x-1" strokeWidth={3} />
+        </motion.button>
       </div>
 
       {/* Hamburger Menu Button */}
