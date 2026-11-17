@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, Pencil } from 'lucide-react';
+import { Pencil } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export type PlayerTheme = 'white' | 'yellow' | 'blue' | 'red';
@@ -59,10 +59,6 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
     const [isEditingName, setIsEditingName] = useState(false);
     const [editName, setEditName] = useState(name);
 
-    useEffect(() => {
-        setEditName(name);
-    }, [name]);
-
     const handleNameSubmit = () => {
         setIsEditingName(false);
         if (editName.trim()) {
@@ -109,7 +105,7 @@ export default function ScoreComponent({ name, value, avg, isTurn, theme, onScor
                 ) : (
                     <div 
                         className="flex items-center gap-2 group cursor-pointer bg-white/20 hover:bg-white/30 px-4 py-1.5 rounded-full backdrop-blur-sm transition-colors shadow-sm"
-                        onClick={() => setIsEditingName(true)}
+                        onClick={() => { setEditName(name); setIsEditingName(true); }}
                     >
                         <span className="font-bold text-lg md:text-xl tracking-wide">{name}</span>
                         <Pencil className="w-3.5 h-3.5 md:w-4 md:h-4 opacity-50 group-hover:opacity-100 transition-opacity" />
