@@ -251,7 +251,7 @@ h1 > span {
 }
 .arena {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 284px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 .scoreboard {
@@ -502,15 +502,7 @@ h1 > span {
   padding: 13px 18px;
   white-space: nowrap;
 }
-.clock-panel {
-  background: #14181c;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 22px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
+
 .panel-label {
   display: flex;
   align-items: center;
@@ -529,138 +521,7 @@ h1 > span {
   letter-spacing: 0.5px;
   color: #7a858e;
 }
-.clock-face {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  margin: 25px auto 20px;
-}
-.clock-face svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-.clock-face circle {
-  fill: none;
-  stroke-width: 4;
-}
-.clock-track {
-  stroke: #2a3135;
-}
-.clock-progress {
-  stroke: var(--accent);
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.2s;
-}
-.clock-face > div {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.clock-face strong {
-  font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 83px;
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -5px;
-  font-variant-numeric: tabular-nums;
-}
-.clock-face span {
-  font-size: 8px;
-  letter-spacing: 1.8px;
-  color: #818d96;
-  margin-top: 10px;
-}
-.duration-picker {
-  display: flex;
-  gap: 5px;
-  background: #0e1215;
-  padding: 4px;
-  border: 1px solid #242c31;
-  border-radius: 7px;
-}
-.duration-picker button {
-  flex: 1;
-  border: 0;
-  border-radius: 4px;
-  padding: 9px;
-  background: transparent;
-  color: #77828a;
-  font-size: 13px;
-}
-.duration-picker small {
-  font-size: 10px;
-  margin-left: 3px;
-}
-.duration-picker .selected {
-  background: #30392c;
-  color: var(--accent);
-}
-.clock-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 13px;
-}
-.clock-play {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #e6ebe4;
-  color: #20281b;
-  border: 0;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.clock-actions > .icon-button {
-  height: 41px;
-  width: 42px;
-}
-.extension-button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid #353e42;
-  border-radius: 6px;
-  padding: 12px;
-  margin-top: 12px;
-  font-size: 10px;
-  color: #a5afb3;
-}
-.extension-button > span {
-  margin-left: auto;
-  color: #d6dfca;
-  font-size: 10px;
-}
-.clock-note {
-  position: relative;
-  margin: 20px 0 0;
-  text-align: center;
-  line-height: 1.8;
-  font-size: 9px;
-  color: #748089;
-}
-.clock-note > span {
-  display: inline-block;
-  background: var(--accent);
-  height: 4px;
-  width: 4px;
-  border-radius: 50%;
-  margin-right: 5px;
-}
-.urgent .clock-progress {
-  stroke: #f08872;
-}
-.urgent .clock-face strong,
-.urgent .clock-status {
-  color: #f4a18e;
-}
+
 .history-panel {
   border: 1px solid var(--line);
   background: #12161a;
@@ -917,13 +778,6 @@ thead th:last-child {
   .player-card {
     padding: 28px 40px;
   }
-  .clock-panel {
-    padding-top: 27px;
-  }
-  .clock-face {
-    margin-top: 34px;
-    margin-bottom: 29px;
-  }
 }
 @media (max-width: 1100px) {
   .app-shell {
@@ -934,19 +788,13 @@ thead th:last-child {
     font-size: 8px;
   }
   .arena {
-    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 13px;
   }
   .player-card {
     padding: 22px 20px;
   }
-  .clock-panel {
-    padding: 20px 14px;
-  }
-  .clock-face {
-    width: 200px;
-    height: 200px;
-  }
+
   .player-stats > div {
     padding-left: 9px;
   }
@@ -997,40 +845,11 @@ thead th:last-child {
   .arena {
     grid-template-columns: 1fr;
   }
-  .clock-panel {
-    display: grid;
-    grid-template-columns: 170px 1fr;
-    gap: 12px 24px;
-    padding: 20px;
-  }
+
   .panel-label {
     grid-column: 1/-1;
   }
-  .clock-face {
-    grid-column: 1;
-    grid-row: 2/6;
-    width: 150px;
-    height: 150px;
-    margin: 0;
-    align-self: center;
-  }
-  .clock-face strong {
-    font-size: 60px;
-  }
-  .clock-face span {
-    font-size: 7px;
-    letter-spacing: 0.5px;
-  }
-  .duration-picker,
-  .clock-actions,
-  .extension-button,
-  .clock-note {
-    grid-column: 2;
-    margin: 0;
-  }
-  .clock-note {
-    font-size: 8px;
-  }
+
   .big-score {
     font-size: 130px;
   }
@@ -1205,50 +1024,14 @@ thead th:last-child {
     height: 26px;
     font-size: 7px;
   }
-  .clock-panel {
-    grid-template-columns: 135px 1fr;
-    gap: 11px 15px;
-    padding: 17px 14px;
-  }
-  .clock-face {
-    width: 135px;
-    height: 135px;
-  }
-  .clock-face strong {
-    font-size: 58px;
-  }
-  .clock-face span {
-    font-size: 6px;
-  }
+
   .panel-label {
     font-size: 8px;
   }
   .clock-status {
     font-size: 7px;
   }
-  .duration-picker button {
-    padding: 7px 3px;
-    font-size: 12px;
-  }
-  .clock-play {
-    font-size: 10px;
-  }
-  .clock-actions > .icon-button {
-    width: 34px;
-    height: 35px;
-  }
-  .extension-button {
-    padding: 9px 7px;
-    font-size: 8px;
-    gap: 4px;
-  }
-  .extension-button > span {
-    font-size: 8px;
-  }
-  .clock-note {
-    font-size: 7px;
-    line-height: 1.8;
-  }
+
   .history-panel {
     margin-top: 15px;
   }
@@ -1325,5 +1108,208 @@ thead th:last-child {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* A compact shot clock keeps attention on the scores. */
+.clock-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 20px 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #181f1b, #14191c 65%);
+}
+.clock-panel .panel-label {
+  flex: 1;
+  gap: 18px;
+  justify-content: flex-start;
+}
+.clock-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.clock-readout strong {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.clock-readout small {
+  font-size: 15px;
+  color: #a1ad9b;
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.clock-readout > span {
+  font-size: 10px;
+  color: #8c9991;
+}
+.clock-bar {
+  flex-basis: 100%;
+  height: 9px;
+  border-radius: 99px;
+  background: #2a332d;
+  overflow: hidden;
+}
+.clock-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8fbf69, #d5efaa);
+  box-shadow: 0 0 15px #c7ee8126;
+  transition:
+    width 0.3s linear,
+    background 0.3s;
+}
+.duration-picker {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #0d131180;
+}
+.duration-picker button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #7f8d85;
+  font-size: 12px;
+}
+.duration-picker small {
+  margin-left: 2px;
+  font-size: 10px;
+}
+.duration-picker .selected {
+  color: #d2e8b4;
+  background: #303d2b;
+}
+.clock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.clock-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #dce8d1;
+  color: #25301d;
+  font-size: 11px;
+  font-weight: 600;
+}
+.clock-actions > .icon-button {
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+}
+.extension-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border: 1px solid #364338;
+  border-radius: 9px;
+  background: transparent;
+  color: #abbba9;
+  font-size: 10px;
+}
+.extension-button > span {
+  padding-left: 9px;
+  border-left: 1px solid #3d493c;
+  color: #d0ddc3;
+}
+.clock-note {
+  flex-basis: 100%;
+  margin: -3px 0 0;
+  font-size: 9px;
+  color: #6f8076;
+}
+.clock-note > span {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #a2bc86;
+  vertical-align: middle;
+}
+.urgent .clock-bar > span {
+  background: linear-gradient(90deg, #ce7059, #f1af87);
+}
+.urgent .clock-readout strong,
+.urgent .clock-status {
+  color: #f4a18e;
+}
+@media (max-width: 800px) {
+  .clock-panel {
+    padding: 20px;
+    gap: 14px 16px;
+  }
+  .clock-actions {
+    margin-left: auto;
+  }
+  .duration-picker button {
+    padding: 9px 14px;
+  }
+}
+@media (max-width: 520px) {
+  .clock-panel {
+    padding: 18px 16px;
+    gap: 14px 12px;
+    border-radius: 13px;
+  }
+  .clock-panel .panel-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .clock-readout strong {
+    font-size: 34px;
+  }
+  .clock-readout > span {
+    font-size: 9px;
+  }
+  .clock-bar {
+    height: 8px;
+  }
+  .duration-picker {
+    flex-basis: 100%;
+  }
+  .duration-picker button {
+    flex: 1;
+    padding: 8px 10px;
+  }
+  .clock-actions {
+    flex: 1;
+    margin: 0;
+  }
+  .clock-play {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 10px;
+  }
+  .extension-button {
+    padding: 11px 9px;
+    font-size: 9px;
+    gap: 5px;
+  }
+  .extension-button > span {
+    padding-left: 6px;
+  }
+  .clock-note {
+    font-size: 8px;
+    line-height: 1.6;
   }
 }

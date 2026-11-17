@@ -5,7 +5,7 @@ Khảo sát ngày 17/11/2026, áp dụng vào Carom Club.
 | Nguồn | Điểm đáng học | Áp dụng |
 | --- | --- | --- |
 | [3ball Scoreboard](https://3ball.app/scoreboard) | Điểm, lượt cơ, AVG, điểm chạm, hoàn tác; giải thích lượt cơ đều | Tách lượt của từng người, AVG 3 chữ số, lịch sử từng lượt và undo |
-| [Dr.Billiard](https://play.google.com/store/apps/details?id=hana.jumsupan) | Đồng hồ chọn 30/40/50/60 giây, thông báo hết giờ | 40/50/60 giây, vòng tiến độ, cảnh báo màu khi còn 10 giây |
+| [Dr.Billiard](https://play.google.com/store/apps/details?id=hana.jumsupan) | Đồng hồ chọn 30/40/50/60 giây, thông báo hết giờ | 40/50/60 giây, thanh tiến độ ngang, cảnh báo màu khi còn 10 giây |
 | [RANKUE](https://www.rankue.co.kr/about?lang=en) | Nhập điểm trực tiếp, tự tính innings/AVG/high run, undo | Nút điểm lớn, +1/+2/+5, trừ điểm trong series hiện tại, high run |
 | [UMB World Championship rules, 15/12/2025](https://www.umb-carom.org/uploads/documents/gpfyn5wm.srw.pdf) | Shot clock 40 giây, cảnh báo khi còn 10 giây | Mặc định 40 giây; 50/60 là tùy chọn cho bàn đấu |
 

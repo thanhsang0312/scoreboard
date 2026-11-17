@@ -378,24 +378,26 @@ export default function Home() {
                     : "TẠM DỪNG"}
             </span>
           </div>
-          <div className="clock-face">
-            <svg viewBox="0 0 220 220" aria-hidden="true">
-              <circle className="clock-track" cx="110" cy="110" r="98" />
-              <circle
-                className="clock-progress"
-                cx="110"
-                cy="110"
-                r="98"
-                strokeDasharray={616}
-                strokeDashoffset={616 * (1 - Math.min(1, remaining / duration))}
-              />
-            </svg>
-            <div>
-              <strong role="timer" aria-label={`Còn ${remaining} giây`}>
-                {String(remaining).padStart(2, "0")}
-              </strong>
-              <span>{expired ? "XÁC NHẬN ĐỔI LƯỢT" : "GIÂY CÒN LẠI"}</span>
-            </div>
+          <div className="clock-readout">
+            <strong role="timer" aria-label={`Còn ${remaining} giây`}>
+              {String(remaining).padStart(2, "0")}
+              <small>s</small>
+            </strong>
+            <span>{expired ? "Xác nhận đổi lượt" : "còn lại"}</span>
+          </div>
+          <div
+            className="clock-bar"
+            role="progressbar"
+            aria-label="Thời gian còn lại"
+            aria-valuemin={0}
+            aria-valuemax={Math.max(duration, remaining)}
+            aria-valuenow={remaining}
+          >
+            <span
+              style={{
+                width: `${Math.min(100, (remaining / duration) * 100)}%`,
+              }}
+            />
           </div>
           <div className="duration-picker" aria-label="Thời gian mỗi cú đánh">
             {[40, 50, 60].map((n) => (
@@ -456,9 +458,7 @@ export default function Home() {
           </button>
           <p className="clock-note">
             <span />
-            Cảnh báo khi còn 10 giây
-            <br />
-            Tự reset sau mỗi điểm & đổi lượt
+            Cảnh báo khi còn 10 giây · Tự reset sau mỗi điểm & đổi lượt
           </p>
         </aside>
       </section>
